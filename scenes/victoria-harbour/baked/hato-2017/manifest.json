@@ -1,0 +1,39 @@
+{
+ "key": "da532c6f3c913c83",
+ "scene": "victoria-harbour",
+ "event": "hato-2017",
+ "windowSec": 72000,
+ "W": 700,
+ "H": 600,
+ "frames": [
+  {
+   "t": 72000,
+   "dt": 0.6103101587430418,
+   "maxDepthSeen": 3.6013219356536865,
+   "file": "f72000.bin",
+   "n_state": 1680000,
+   "n_aux": 1680000,
+   "n_conn": 0,
+   "bytes": 227576
+  }
+ ],
+ "series": {
+  "file": "series.bin",
+  "t0": 900,
+  "dt": 900,
+  "n": 80,
+  "q": 0.02,
+  "enc": "dt8",
+  "bytes": 175449,
+  "fac": {}
+ },
+ "stride": 0.0,
+ "baked": "2026-11-01T13:11:13",
+ "prov": {
+  "rekeyed": {
+   "from": "9a50ee3bd49b0eff",
+   "at": "2026-11-03T19:27:23",
+   "commit": "958f30a"
+  }
+ }
+}

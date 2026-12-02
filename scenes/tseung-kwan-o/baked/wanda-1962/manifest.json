@@ -1,0 +1,29 @@
+{
+ "key": "4a4fc357ca41e53d",
+ "scene": "tseung-kwan-o",
+ "event": "wanda-1962",
+ "windowSec": 68400,
+ "W": 450,
+ "H": 500,
+ "frames": [
+  {
+   "t": 68400,
+   "dt": 0.5817187906464657,
+   "maxDepthSeen": 4,
+   "file": "f68400.bin",
+   "n_state": 900000,
+   "n_aux": 900000,
+   "n_conn": 0,
+   "bytes": 152065
+  }
+ ],
+ "stride": 0.0,
+ "baked": "2026-11-01T13:18:10",
+ "prov": {
+  "rekeyed": {
+   "from": "7223446521b63dcb",
+   "at": "2026-11-03T19:27:22",
+   "commit": "958f30a"
+  }
+ }
+}

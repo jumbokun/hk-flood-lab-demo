@@ -1,0 +1,29 @@
+{
+ "key": "891337748ba59046",
+ "scene": "hk-overview",
+ "event": "wanda-1962",
+ "windowSec": 68400,
+ "W": 1275,
+ "H": 960,
+ "frames": [
+  {
+   "t": 68400,
+   "dt": 3.014986525529786,
+   "maxDepthSeen": 3.6979167461395264,
+   "file": "f68400.bin",
+   "n_state": 4896000,
+   "n_aux": 4896000,
+   "n_conn": 0,
+   "bytes": 598887
+  }
+ ],
+ "stride": 0.0,
+ "baked": "2026-11-01T13:40:29",
+ "prov": {
+  "rekeyed": {
+   "from": "a7f2fb3929f64257",
+   "at": "2026-11-03T19:27:21",
+   "commit": "958f30a"
+  }
+ }
+}

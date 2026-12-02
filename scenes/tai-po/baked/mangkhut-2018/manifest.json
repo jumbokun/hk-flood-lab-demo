@@ -1,0 +1,29 @@
+{
+ "key": "28529e28abf3cea8",
+ "scene": "tai-po",
+ "event": "mangkhut-2018",
+ "windowSec": 64800,
+ "W": 600,
+ "H": 550,
+ "frames": [
+  {
+   "t": 64800,
+   "dt": 0.5817187906464657,
+   "maxDepthSeen": 4,
+   "file": "f64800.bin",
+   "n_state": 1320000,
+   "n_aux": 1320000,
+   "n_conn": 0,
+   "bytes": 311552
+  }
+ ],
+ "stride": 0.0,
+ "baked": "2026-11-01T13:25:32",
+ "prov": {
+  "rekeyed": {
+   "from": "30975f941101ec02",
+   "at": "2026-11-03T19:27:22",
+   "commit": "958f30a"
+  }
+ }
+}

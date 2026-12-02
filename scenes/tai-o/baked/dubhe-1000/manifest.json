@@ -1,0 +1,29 @@
+{
+ "key": "b3236a82d4115ee8",
+ "scene": "tai-o",
+ "event": "dubhe-1000",
+ "windowSec": 93600,
+ "W": 800,
+ "H": 700,
+ "frames": [
+  {
+   "t": 93600,
+   "dt": 0.2795407554479526,
+   "maxDepthSeen": 4.359985828399658,
+   "file": "f93600.bin",
+   "n_state": 2240000,
+   "n_aux": 2240000,
+   "n_conn": 0,
+   "bytes": 1888197
+  }
+ ],
+ "stride": 0.0,
+ "baked": "2026-11-01T13:39:00",
+ "prov": {
+  "rekeyed": {
+   "from": "b6a24f79339cef9d",
+   "at": "2026-11-03T19:27:22",
+   "commit": "958f30a"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "key": "4098b5b2c86b2ada",
+ "scene": "hk-overview",
+ "event": "hato-2017",
+ "windowSec": 72000,
+ "W": 1275,
+ "H": 960,
+ "frames": [
+  {
+   "t": 72000,
+   "dt": 3.5446254936500186,
+   "maxDepthSeen": 2.5766353607177734,
+   "file": "f72000.bin",
+   "n_state": 4896000,
+   "n_aux": 4896000,
+   "n_conn": 0,
+   "bytes": 613895
+  }
+ ],
+ "stride": 0.0,
+ "baked": "2026-11-01T13:39:46",
+ "prov": {
+  "rekeyed": {
+   "from": "f6cd375fe80fead1",
+   "at": "2026-11-03T19:27:21",
+   "commit": "958f30a"
+  }
+ }
+}

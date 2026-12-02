@@ -1,0 +1,29 @@
+{
+ "key": "b13acd0338bc29d1",
+ "scene": "hk-overview",
+ "event": "mangkhut-2018",
+ "windowSec": 64800,
+ "W": 1275,
+ "H": 960,
+ "frames": [
+  {
+   "t": 64800,
+   "dt": 2.999358169708285,
+   "maxDepthSeen": 3.7402851581573486,
+   "file": "f64800.bin",
+   "n_state": 4896000,
+   "n_aux": 4896000,
+   "n_conn": 0,
+   "bytes": 740143
+  }
+ ],
+ "stride": 0.0,
+ "baked": "2026-11-01T13:39:23",
+ "prov": {
+  "rekeyed": {
+   "from": "396210eed0532fee",
+   "at": "2026-11-03T19:27:21",
+   "commit": "958f30a"
+  }
+ }
+}
