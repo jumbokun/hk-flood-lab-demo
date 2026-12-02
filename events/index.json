@@ -42,8 +42,8 @@
  {
   "id": "dubhe-1000",
   "kind": "fictional",
-  "name_zh": "虚构：超强台风「天枢」千年一遇复合事件（2032-09-14）",
-  "name_en": "Fictional: Super Typhoon Dubhe, 1-in-1000-year compound event (14 Sep 2032)",
+  "name_zh": "虚构：超强台风「天枢」复合事件（2032-09-14）",
+  "name_en": "Fictional: Super Typhoon Dubhe, compound scenario (14 Sep 2032)",
   "window": {
    "start": "2032-09-14T10:00",
    "end": "2032-09-15T12:00"

@@ -1,25 +1,53 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Kmdl+IJgBZGKHgRJsimw9yv16mx/8FcNbnJzKpWxdEE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'">
+
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>try { var m = localStorage.getItem('hkfl.theme'); if (m !== 'system') document.documentElement.setAttribute('data-theme', m === 'dark' ? 'dark' : 'light'); } catch (e) {}</script>
   <title>HK Flood Lab · 香港洪涝实验室</title>
-  <meta name="description" content="Interactive flood digital twin of Hong Kong: GPU shallow-water simulation of historical storms, validated against reported flooding." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="香港交互式洪水数字孪生：GPU 浅水模型重演历史台风与暴雨，并与报道的水浸地点和深度对照。 Interactive flood digital twin of Hong Kong: a GPU shallow-water model replays historical typhoons and rainstorms and compares them with reported flooding." />
+  <meta name="theme-color" content="#f5f6f7" />
+  <!-- share cards: absolute URLs are required by crawlers; they point at the public demo -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HK Flood Lab" />
+  <meta property="og:title" content="HK Flood Lab · 香港洪涝实验室" />
+  <meta property="og:description" content="交互式洪水数字孪生：GPU 浅水模型重演香港历史台风与暴雨，并对照报道的水浸地点和深度。 / Interactive flood digital twin of Hong Kong, compared with reported flooding." />
+  <meta property="og:url" content="https://jumbokun.github.io/hk-flood-lab-demo/" />
+  <meta property="og:image" content="https://jumbokun.github.io/hk-flood-lab-demo/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HK Flood Lab: simulated maximum flood depth over Wong Tai Sin, Hong Kong" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HK Flood Lab · 香港洪涝实验室" />
+  <meta name="twitter:description" content="Interactive flood digital twin of Hong Kong · 香港交互式洪水数字孪生" />
+  <meta name="twitter:image" content="https://jumbokun.github.io/hk-flood-lab-demo/share.jpg" />
+  <!-- fonts are served from /fonts (no third-party request: Google is slow or blocked in mainland China); preload the one the boot screen uses -->
+  <link rel="preload" href="./fonts/IBMPlexSans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <noscript><style>#boot .ld-bar, #boot .ld-msg { display: none; }</style></noscript>
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2314171c'/%3E%3Cpath d='M5 10.5c1.4-1.8 2.8-1.8 4.2 0s2.8 1.8 4.2 0 2.8-1.8 4.2 0M5 15c1.4-1.8 2.8-1.8 4.2 0s2.8 1.8 4.2 0 2.8-1.8 4.2 0' fill='none' stroke='%237fb8ff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-lDsb1UsI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CWVjmTfF.css">
+  <script type="module" crossorigin src="./assets/index-DKgdPKz7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B6iovZc8.css">
 </head>
 <body>
   <!-- The 3D world (canvas + label layer) and the A/B swipe are owned by the engine (App / World);
        everything else is rendered into #ui-root by the Preact interface (src/ui). -->
-  <div id="app">
+  <main id="app">
     <canvas id="view"></canvas>
     <div id="labels"></div>
-    <div id="swipe"><div class="line"></div><div class="handle" tabindex="0" aria-label="A/B"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div><div class="lbl left" id="swipeL" data-k="A"></div><div class="lbl right" id="swipeR" data-k="B"></div></div>
+    <div id="swipe"><div class="line"></div><div class="handle" tabindex="0" role="slider" aria-label="A/B" aria-orientation="horizontal" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div><div class="lbl left" id="swipeL" data-k="A"></div><div class="lbl right" id="swipeR" data-k="B"></div></div>
     <div id="ui-root"></div>
-  </div>
+    <!-- static boot screen: painted before any script runs (same look as the interface's own loading screen, which replaces it),
+         and the page that stays if JavaScript is off; src/gpuCheck.ts rewrites it when WebGL2 / float render targets are missing -->
+    <div id="boot" role="status">
+      <div class="ld-brand"><span class="ld-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 10c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0M3 16c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/></svg></span>
+        <div><div class="ld-nm">HK Flood Lab</div><div class="ld-sub">香港洪涝实验室 · 交互式洪水数字孪生</div></div></div>
+      <div class="ld-bar"><i></i></div>
+      <div class="ld-msg">正在加载… / Loading…</div>
+      <noscript>需要启用 JavaScript 才能运行 HK Flood Lab。 / HK Flood Lab needs JavaScript.</noscript>
+    </div>
+  </main>
 </body>
 </html>
